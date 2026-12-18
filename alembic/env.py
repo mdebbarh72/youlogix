@@ -6,21 +6,29 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+from app.core.config import settings
+from app.core.database import Base
+
+# Import all ORM models so Base.metadata registers every table.
+from app.modules.clients.models import Client  # noqa: F401
+from app.modules.couriers.models import Courier  # noqa: F401
+from app.modules.parcels.models import Parcel  # noqa: F401
+from app.modules.recipients.models import Recipient  # noqa: F401
+from app.modules.tracking.models import StatusHistory  # noqa: F401
+from app.modules.users.models import LogisticManager, User  # noqa: F401
+from app.modules.zones.models import Zone  # noqa: F401
+
 config = context.config
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Override sqlalchemy.url from the DATABASE_URL environment variable if set.
-database_url = os.getenv("DATABASE_URL")
+# Override sqlalchemy.url from DATABASE_URL env var or application settings.
+database_url = os.getenv("DATABASE_URL") or settings.DATABASE_URL
 if database_url:
     config.set_main_option("sqlalchemy.url", database_url)
 
-# TODO: Once app.core.database defines the shared SQLAlchemy Base and feature
-# models are imported, set:
-#   from app.core.database import Base
-#   target_metadata = Base.metadata
-target_metadata = None
+target_metadata = Base.metadata
 
 
 def run_migrations_offline() -> None:
