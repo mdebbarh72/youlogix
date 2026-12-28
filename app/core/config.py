@@ -16,6 +16,19 @@ class Settings(BaseSettings):
         "postgresql+psycopg://youexpress:youexpress_dev_password@localhost:5432/youexpress_db"
     )
 
+    # --- JWT Authentication ---
+    JWT_SECRET_KEY: str = "change-me-in-production-use-a-long-random-secret-key"
+    JWT_ALGORITHM: str = "HS256"
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+
+    # --- External LLM / vLLM API (Customer Support Chatbot) ---
+    LLM_API_URL: str = "http://localhost:8001/v1/chat/completions"
+    LLM_API_KEY: str = "EMPTY"
+    LLM_MODEL: str = "youexpress-support"
+    LLM_TIMEOUT_SECONDS: float = 30.0
+    LLM_MAX_TOKENS: int = 512
+    LLM_TEMPERATURE: float = 0.2
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

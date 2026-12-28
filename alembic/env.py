@@ -10,13 +10,11 @@ from app.core.config import settings
 from app.core.database import Base
 
 # Import all ORM models so Base.metadata registers every table.
-from app.modules.clients.models import Client  # noqa: F401
-from app.modules.couriers.models import Courier  # noqa: F401
 from app.modules.parcels.models import Parcel  # noqa: F401
 from app.modules.recipients.models import Recipient  # noqa: F401
 from app.modules.tracking.models import StatusHistory  # noqa: F401
-from app.modules.users.models import LogisticManager, User  # noqa: F401
 from app.modules.zones.models import Zone  # noqa: F401
+from app.shared.users.models import User  # noqa: F401
 
 config = context.config
 

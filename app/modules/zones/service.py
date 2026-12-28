@@ -13,8 +13,8 @@ logger = get_logger(__name__)
 
 class ZoneService:
 
-    def __init__(self, db: Session):
-        self.db = db,
+    def __init__(self, db: Session) -> None:
+        self.db = db
         self.repo = ZoneRepository(db)
 
     def create_zone(self, data: ZoneCreate) -> ZoneResponse:
@@ -25,7 +25,7 @@ class ZoneService:
         zone = self.repo.create(to_zone_model(data))
         self.db.commit()
         
-        logger.info("zone_created zone_id=%s", zone.id, zone.zip_code)
+        logger.info("zone_created zone_id=%s zip_code=%s", zone.id, zone.zip_code)
         
         return to_zone_response(zone)
 

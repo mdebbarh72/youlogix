@@ -8,8 +8,8 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
 
 if TYPE_CHECKING:
-    from app.modules.couriers.models import Courier
     from app.modules.parcels.models import Parcel
+    from app.shared.users.models import User
 
 
 class Zone(Base):
@@ -21,5 +21,5 @@ class Zone(Base):
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     zip_code: Mapped[str] = mapped_column(String(20), nullable=False)
 
-    couriers: Mapped[list["Courier"]] = relationship(back_populates="zone")
+    couriers: Mapped[list["User"]] = relationship(back_populates="zone")
     parcels: Mapped[list["Parcel"]] = relationship(back_populates="zone")

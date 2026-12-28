@@ -2,7 +2,7 @@
 
 from pydantic import Field
 
-from app.modules.users.schemas import (
+from app.shared.users.schemas import (
     EmailStrType,
     UserBase,
     UserCreateBase,

@@ -1,8 +1,11 @@
-"""Pydantic schemas for base users and logistic managers."""
+"""Shared Pydantic schemas for user entities."""
 
+from datetime import datetime
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
+
+from app.shared.users.models import UserRole
 
 EmailStrType = Annotated[
     str,
@@ -25,6 +28,7 @@ class UserBase(BaseModel):
 class UserCreateBase(UserBase):
     """Shared fields required when creating a user."""
 
+    email: EmailStrType
     password: str = Field(min_length=6, max_length=255)
 
 
@@ -42,22 +46,7 @@ class UserResponseBase(UserBase):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
-    user_type: str
-
-
-class LogisticManagerCreate(UserCreateBase):
-    """Schema for creating a logistic manager."""
-
-    email: EmailStrType
-
-
-class LogisticManagerUpdate(UserUpdateBase):
-    """Schema for updating a logistic manager."""
-
-    email: EmailStrType | None = None
-
-
-class LogisticManagerResponse(UserResponseBase):
-    """Schema for logistic manager responses."""
-
     email: str
+    role: UserRole
+    is_active: bool
+    created_at: datetime

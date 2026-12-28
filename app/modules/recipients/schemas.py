@@ -1,14 +1,8 @@
 """Pydantic schemas for parcel recipients."""
 
-from pydantic import Field
+from pydantic import ConfigDict, Field
 
-from app.modules.users.schemas import (
-    EmailStrType,
-    UserBase,
-    UserCreateBase,
-    UserResponseBase,
-    UserUpdateBase,
-)
+from app.shared.users.schemas import EmailStrType, UserBase, UserUpdateBase
 
 
 class RecipientBase(UserBase):
@@ -18,7 +12,7 @@ class RecipientBase(UserBase):
     address: str = Field(min_length=1, max_length=255)
 
 
-class RecipientCreate(RecipientBase, UserCreateBase):
+class RecipientCreate(RecipientBase):
     """Schema for creating a recipient."""
 
 
@@ -29,5 +23,9 @@ class RecipientUpdate(UserUpdateBase):
     address: str | None = Field(default=None, min_length=1, max_length=255)
 
 
-class RecipientResponse(RecipientBase, UserResponseBase):
+class RecipientResponse(RecipientBase):
     """Schema for recipient responses."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int

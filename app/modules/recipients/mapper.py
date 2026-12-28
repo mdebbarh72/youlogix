@@ -11,7 +11,6 @@ def to_recipient_response(recipient: Recipient) -> RecipientResponse:
     """Map a Recipient ORM model to a RecipientResponse schema."""
     return RecipientResponse(
         id=recipient.id,
-        user_type=recipient.user_type,
         last_name=recipient.last_name,
         first_name=recipient.first_name,
         phone=recipient.phone,
@@ -35,7 +34,7 @@ def to_recipient_list_response(
     )
 
 
-def to_recipient_model(data: RecipientCreate, password_hash: str) -> Recipient:
+def to_recipient_model(data: RecipientCreate) -> Recipient:
     """Map a RecipientCreate schema to a Recipient ORM model."""
     return Recipient(
         last_name=data.last_name,
@@ -43,5 +42,4 @@ def to_recipient_model(data: RecipientCreate, password_hash: str) -> Recipient:
         phone=data.phone,
         email=data.email,
         address=data.address,
-        password=password_hash,
     )

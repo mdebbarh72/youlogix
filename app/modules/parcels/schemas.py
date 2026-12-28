@@ -1,5 +1,7 @@
 """Pydantic schemas for parcels."""
 
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.modules.parcels.models import Status
@@ -65,3 +67,11 @@ class ParcelResponse(ParcelBase):
     id: int
     status: Status
     courier_id: int | None = None
+
+
+class PublicParcelStatusResponse(BaseModel):
+    """Public non-sensitive parcel status response."""
+
+    status: Status
+    last_updated: datetime | None = None
+    city: str

@@ -38,6 +38,35 @@ services:
     networks:
       - youexpress-network
 
+  # Optional local vLLM inference server for the QLoRA fine-tuned chatbot.
+  # Start with: docker compose --profile vllm up -d
+  vllm:
+    image: vllm/vllm-openai:latest
+    container_name: youexpress-vllm
+    profiles: ["vllm"]
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    volumes:
+      - ${VLLM_LORA_PATH:-./models/youexpress-qlora-adapter}:/models/qlora-adapter:ro
+    command:
+      - --model
+      - ${VLLM_BASE_MODEL:-Qwen/Qwen2.5-3B-Instruct}
+      - --enable-lora
+      - --lora-modules
+      - ${LLM_MODEL:-youexpress-support}=/models/qlora-adapter
+      - --max-model-len
+      - "4096"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - youexpress-network
+
 volumes:
   postgres_data:
     name: youexpress-postgres-data

@@ -2,8 +2,9 @@
 
 from pydantic import BaseModel, Field
 
-from app.modules.couriers.models import VehicleType
-from app.modules.users.schemas import (
+from app.shared.users.models import VehicleType
+from app.shared.users.schemas import (
+    EmailStrType,
     UserBase,
     UserCreateBase,
     UserResponseBase,
@@ -25,6 +26,7 @@ class CourierCreate(CourierBase, UserCreateBase):
 class CourierUpdate(UserUpdateBase):
     """Schema for updating a courier."""
 
+    email: EmailStrType | None = None
     vehicle: VehicleType | None = None
     zone_id: int | None = Field(default=None, gt=0)
 

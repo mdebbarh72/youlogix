@@ -9,11 +9,10 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
 
 if TYPE_CHECKING:
-    from app.modules.clients.models import Client
-    from app.modules.couriers.models import Courier
     from app.modules.recipients.models import Recipient
     from app.modules.tracking.models import StatusHistory
     from app.modules.zones.models import Zone
+    from app.shared.users.models import User
 
 
 class Status(StrEnum):
@@ -41,14 +40,20 @@ class Parcel(Base):
     )
     city: Mapped[str] = mapped_column(String(100), nullable=False)
 
-    client_id: Mapped[int] = mapped_column(ForeignKey("clients.id"), nullable=False)
+    client_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
     recipient_id: Mapped[int] = mapped_column(ForeignKey("recipients.id"), nullable=False)
-    courier_id: Mapped[int | None] = mapped_column(ForeignKey("couriers.id"), nullable=True)
+    courier_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
     zone_id: Mapped[int] = mapped_column(ForeignKey("zones.id"), nullable=False)
 
-    client: Mapped["Client"] = relationship(back_populates="parcels")
+    client: Mapped["User"] = relationship(
+        foreign_keys=[client_id],
+        back_populates="client_parcels",
+    )
     recipient: Mapped["Recipient"] = relationship(back_populates="parcels")
-    courier: Mapped["Courier | None"] = relationship(back_populates="parcels")
+    courier: Mapped["User | None"] = relationship(
+        foreign_keys=[courier_id],
+        back_populates="courier_parcels",
+    )
     zone: Mapped["Zone"] = relationship(back_populates="parcels")
     status_history: Mapped[list["StatusHistory"]] = relationship(
         back_populates="parcel",
